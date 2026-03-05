@@ -1,0 +1,1041 @@
+/* ================================================================
+   THE INFINITE CORRIDOR — styles.css
+   Cinematic, atmospheric, dream-like aesthetic
+================================================================ */
+
+/* ── Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Josefin+Sans:wght@100;200;300&display=swap');
+
+/* ── Custom Properties ──────────────────────────────────────── */
+:root {
+  --bg:           #0a0806;
+  --wall:         #110e0a;
+  --wall-mid:     #1a1510;
+  --wall-light:   #2a2118;
+  --amber:        #c8924a;
+  --amber-dim:    #7a5020;
+  --amber-glow:   rgba(200, 146, 74, 0.15);
+  --amber-soft:   rgba(200, 146, 74, 0.07);
+  --cream:        #e8dcc8;
+  --cream-dim:    rgba(232, 220, 200, 0.6);
+  --text:         #d4c4a0;
+  --text-dim:     rgba(212, 196, 160, 0.4);
+  --door-wood:    #2c1f0f;
+  --door-frame:   #4a3520;
+  --shadow:       rgba(0, 0, 0, 0.8);
+  --corridor-w:   520px;
+  --transition:   cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  cursor: default;
+}
+
+.hidden { display: none !important; }
+
+/* ================================================================
+   ENTRY SCREEN
+================================================================ */
+#entry-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse 60% 50% at 50% 60%,
+    #1e1508 0%, #0d0b07 50%, #050403 100%);
+  overflow: hidden;
+}
+
+.entry-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.entry-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--amber);
+  opacity: 0;
+  animation: float-particle var(--dur, 8s) var(--delay, 0s) infinite ease-in-out;
+}
+
+@keyframes float-particle {
+  0%   { opacity: 0; transform: translateY(0) scale(1); }
+  20%  { opacity: var(--op, 0.4); }
+  80%  { opacity: var(--op, 0.4); }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+}
+
+.entry-floor {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 200px;
+  background: linear-gradient(to top, rgba(200,146,74,0.04), transparent);
+  filter: blur(30px);
+}
+
+.entry-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+  animation: entry-fade-in 1.8s ease-out both;
+}
+
+@keyframes entry-fade-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.entry-ornament {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.5em;
+  color: var(--amber-dim);
+  margin-bottom: 2rem;
+  opacity: 0.7;
+}
+
+.entry-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  text-shadow:
+    0 0 60px rgba(200,146,74,0.2),
+    0 0 120px rgba(200,146,74,0.08);
+}
+
+.entry-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  margin-bottom: 3.5rem;
+}
+
+.enter-btn {
+  position: relative;
+  border: 1px solid rgba(200,146,74,0.3);
+  background: transparent;
+  color: var(--amber);
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  padding: 1.1rem 3rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.enter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--amber-soft);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--transition);
+}
+
+.enter-btn:hover { border-color: rgba(200,146,74,0.7); color: var(--cream); }
+.enter-btn:hover::before { transform: scaleX(1); }
+
+.btn-glow {
+  position: absolute;
+  inset: -2px;
+  border: 1px solid transparent;
+  background: linear-gradient(90deg, transparent, rgba(200,146,74,0.3), transparent) border-box;
+  animation: glow-sweep 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes glow-sweep {
+  from { opacity: 0; }
+  50%  { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* Entry → Corridor transition */
+#entry-screen.exiting {
+  animation: entry-exit 1.6s ease-in forwards;
+}
+
+@keyframes entry-exit {
+  0%   { opacity: 1; transform: scale(1); }
+  60%  { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+/* ================================================================
+   CORRIDOR WORLD
+================================================================ */
+#corridor-world {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.corridor-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.c-particle {
+  position: absolute;
+  width: 1.5px;
+  height: 1.5px;
+  border-radius: 50%;
+  background: var(--amber);
+  pointer-events: none;
+  animation: c-float var(--dur) var(--delay) infinite ease-in-out alternate;
+}
+
+@keyframes c-float {
+  from { transform: translate(0, 0); opacity: 0.1; }
+  to   { transform: translate(var(--dx, 10px), var(--dy, -20px)); opacity: 0.4; }
+}
+
+/* ── Scroll Container ─────────────────────────────────────── */
+#corridor-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+#corridor-scroll::-webkit-scrollbar { display: none; }
+
+/* ── Perspective Wrapper ──────────────────────────────────── */
+#corridor-perspective {
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+  min-height: 100vh;
+}
+
+/* ── Corridor Segments ────────────────────────────────────── */
+#corridor-segments {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Each corridor section */
+.corridor-section {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateZ(-60px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.corridor-section.visible {
+  opacity: 1;
+  transform: translateZ(0);
+}
+
+/* ── The Hallway Drawing ──────────────────────────────────── */
+.hallway {
+  position: absolute;
+  inset: 0;
+  background:
+    /* Floor gradient */
+    linear-gradient(to top, #0e0b07 0%, transparent 35%),
+    /* Ceiling gradient */
+    linear-gradient(to bottom, #0a0806 0%, transparent 25%),
+    /* Mid wall */
+    linear-gradient(to bottom,
+      #0d0a07 0%,
+      var(--wall-mid) 20%,
+      var(--wall-light) 50%,
+      var(--wall-mid) 80%,
+      #0d0a07 100%
+    );
+}
+
+/* Perspective walls — left and right convergence lines */
+.hall-left, .hall-right {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 30%;
+  background: linear-gradient(to right, #0a0806, transparent);
+}
+.hall-right {
+  right: 0; left: auto;
+  background: linear-gradient(to left, #0a0806, transparent);
+}
+
+/* Ceiling strip */
+.hall-ceiling {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 28%;
+  background: linear-gradient(to bottom, #090705, rgba(14,11,8,0.7), transparent);
+}
+
+/* Floor strip */
+.hall-floor {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 30%;
+  background: linear-gradient(to top, #050403, rgba(10,8,5,0.8), transparent);
+  border-top: 1px solid rgba(200,146,74,0.04);
+}
+
+/* Wall light sconces */
+.wall-light {
+  position: absolute;
+  top: 35%;
+  width: 14px;
+  height: 22px;
+}
+
+.wall-light.left  { left: clamp(40px, 12%, 120px); }
+.wall-light.right { right: clamp(40px, 12%, 120px); }
+
+.wall-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--amber-dim);
+  clip-path: polygon(50% 0%, 100% 40%, 80% 100%, 20% 100%, 0% 40%);
+}
+
+.wall-light::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 0%);
+  width: 120px;
+  height: 160px;
+  background: radial-gradient(ellipse at 50% 0%,
+    rgba(200,146,74,0.18) 0%,
+    rgba(200,146,74,0.06) 40%,
+    transparent 70%
+  );
+}
+
+/* Wainscot / baseboard line */
+.hall-wainscot {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(200,146,74,0.08), transparent);
+}
+.hall-wainscot.top    { top: 28%; }
+.hall-wainscot.bottom { bottom: 30%; }
+
+/* ── The Door ─────────────────────────────────────────────── */
+.corridor-door {
+  position: absolute;
+  bottom: 28%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+  transform: translateZ(0);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.corridor-door:hover {
+  transform: scale(1.04) translateZ(8px);
+  filter: brightness(1.3);
+}
+
+.corridor-door:hover .door-frame-inner {
+  box-shadow: 0 0 30px rgba(200,146,74,0.25), inset 0 0 20px rgba(200,146,74,0.06);
+}
+
+/* Position left / right */
+.corridor-door.left  { left: clamp(60px, 18%, 180px); }
+.corridor-door.right { right: clamp(60px, 18%, 180px); }
+.corridor-door.center { left: 50%; transform: translateX(-50%); }
+.corridor-door.center:hover { transform: translateX(-50%) scale(1.04) translateZ(8px); }
+
+/* Door frame */
+.door-frame-outer {
+  width: var(--door-w, 90px);
+  height: var(--door-h, 160px);
+  border: 2px solid rgba(74, 53, 32, 0.8);
+  padding: 3px;
+  background: linear-gradient(160deg, #1a1208, #0e0b06);
+}
+
+.door-frame-inner {
+  width: 100%;
+  height: 100%;
+  background: var(--door-wood);
+  border: 1px solid rgba(200,146,74,0.12);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: box-shadow 0.35s ease;
+}
+
+/* Door panel detail lines */
+.door-frame-inner::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(200,146,74,0.08);
+}
+
+/* Door knob */
+.door-knob {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c8924a, #7a5020);
+  box-shadow: 0 0 6px rgba(200,146,74,0.4);
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Door label */
+.door-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  color: var(--amber-dim);
+  letter-spacing: 0.2em;
+  margin-top: 8px;
+  text-align: center;
+  transition: color 0.35s ease;
+}
+
+.corridor-door:hover .door-label { color: var(--amber); }
+
+/* Door glow underneath */
+.door-glow {
+  position: absolute;
+  bottom: -4px;
+  left: 50%; transform: translateX(-50%);
+  width: 60%;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(200,146,74,0.2), transparent 70%);
+  filter: blur(6px);
+  transition: opacity 0.35s ease;
+  opacity: 0;
+}
+.corridor-door:hover .door-glow { opacity: 1; }
+
+/* Light seeping under/around door */
+.door-light-seep {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(200,146,74,0.04), transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Strange Symbols (later doors) ───────────────────────── */
+.symbol-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: rgba(200,146,74,0.5);
+  animation: symbol-pulse 3s ease-in-out infinite;
+}
+
+@keyframes symbol-pulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 0.9; }
+}
+
+/* ── Corridor Evolution (dimmer / stranger) ───────────────── */
+.corridor-section.surreal .hallway {
+  filter: hue-rotate(20deg) saturate(0.7);
+}
+.corridor-section.deep-surreal .hallway {
+  filter: hue-rotate(-15deg) saturate(0.5) brightness(0.85);
+}
+
+/* ── EXIT door (final) ────────────────────────────────────── */
+.exit-door .door-frame-outer {
+  border-color: rgba(200,146,74,0.5);
+  box-shadow: 0 0 40px rgba(200,146,74,0.15);
+  animation: exit-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes exit-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(200,146,74,0.1); }
+  50%       { box-shadow: 0 0 60px rgba(200,146,74,0.3); }
+}
+
+/* ── Vignette & Fades ─────────────────────────────────────── */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%,
+    transparent 40%, rgba(0,0,0,0.65) 100%);
+}
+
+.corridor-top-fade {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--bg), transparent);
+  pointer-events: none;
+  z-index: 21;
+}
+
+/* ── Scroll Hint ──────────────────────────────────────────── */
+.scroll-hint {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  z-index: 30;
+  animation: hint-fade 3s 2s ease-in-out both;
+  pointer-events: none;
+}
+
+.scroll-hint.gone { opacity: 0; }
+
+@keyframes hint-fade {
+  from { opacity: 0; }
+  30%  { opacity: 1; }
+  70%  { opacity: 1; }
+  to   { opacity: 0.4; }
+}
+
+.scroll-arrow {
+  animation: bounce 1.4s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(5px); }
+}
+
+/* ================================================================
+   ROOM OVERLAY — General
+================================================================ */
+#room-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #000;
+  overflow: hidden;
+}
+
+#room-overlay.entering {
+  animation: room-enter 0.8s cubic-bezier(0.2, 0, 0, 1) both;
+}
+#room-overlay.exiting {
+  animation: room-exit 0.6s ease-in both;
+}
+
+@keyframes room-enter {
+  from { opacity: 0; transform: scale(1.05); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes room-exit {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.95); }
+}
+
+.room {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+}
+.room.active { display: flex; }
+
+.room-close {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  z-index: 600;
+  background: transparent;
+  border: 1px solid rgba(200,146,74,0.3);
+  color: var(--amber);
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.room-close:hover {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--cream);
+}
+
+/* ================================================================
+   ROOM 1 — THE GRAVITY ROOM
+================================================================ */
+#room-gravity {
+  background: radial-gradient(ellipse at 50% 50%, #1a1008, #070503);
+  cursor: pointer;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#room-gravity.flipped { transform: rotate(180deg); }
+
+.gravity-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.gravity-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 40px rgba(200,146,74,0.3);
+  margin-bottom: 1rem;
+}
+
+.room-instruction {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.floating-objects {
+  position: absolute;
+  inset: -300px;
+  pointer-events: none;
+}
+
+.float-obj {
+  position: absolute;
+  border: 1px solid rgba(200,146,74,0.3);
+  animation: float-obj-anim var(--dur) var(--delay) infinite ease-in-out alternate;
+  opacity: 0.5;
+}
+
+@keyframes float-obj-anim {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to   { transform: translate(var(--dx,10px), var(--dy,-30px)) rotate(var(--rot, 15deg)); }
+}
+
+/* ================================================================
+   ROOM 2 — THE FLASHLIGHT ROOM
+================================================================ */
+#room-flashlight {
+  background: #000;
+  cursor: none;
+}
+
+.flashlight-layer {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.flashlight-beam {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle,
+    rgba(240,220,170,0.18) 0%,
+    rgba(200,160,100,0.10) 30%,
+    rgba(200,146,74,0.05) 55%,
+    transparent 72%
+  );
+  box-shadow: 0 0 0 9999px rgba(0,0,0,0.97);
+  transition: left 0.04s, top 0.04s;
+}
+
+.hidden-words {
+  position: absolute;
+  inset: 0;
+}
+
+.hidden-word {
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: rgba(200,146,74,0.7);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.flashlight-hint {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: rgba(200,146,74,0.3);
+  text-transform: uppercase;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ================================================================
+   ROOM 3 — THE ECHO ROOM
+================================================================ */
+#room-echo {
+  background: radial-gradient(ellipse at 50% 50%, #0e0b07, #000);
+  overflow: hidden;
+}
+
+.echo-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.echo-prompt {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.echo-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+
+.echo-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(200,146,74,0.3);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-style: italic;
+  text-align: center;
+  width: 340px;
+  padding: 0.5rem 0.5rem 0.6rem;
+  outline: none;
+  letter-spacing: 0.1em;
+  caret-color: var(--amber);
+  transition: border-color 0.3s ease;
+}
+
+.echo-input:focus { border-bottom-color: rgba(200,146,74,0.7); }
+
+/* Echo copies that float away */
+.echo-copy {
+  position: absolute;
+  pointer-events: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--amber);
+  white-space: nowrap;
+  animation: echo-drift var(--dur, 4s) ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes echo-drift {
+  from { opacity: var(--start-op, 0.7); transform: translate(0,0) scale(1); }
+  to   {
+    opacity: 0;
+    transform: translate(var(--tx, 60px), var(--ty, -60px)) scale(var(--sc, 0.5));
+  }
+}
+
+/* ================================================================
+   ROOM 4 — THE MIRROR ROOM
+================================================================ */
+#room-mirror {
+  background: #000;
+  cursor: none;
+}
+
+#mirror-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mirror-hint {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: rgba(200,146,74,0.3);
+  text-transform: uppercase;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ================================================================
+   ROOM 5 — THE DISSOLVING ROOM
+================================================================ */
+#room-dissolve {
+  background: radial-gradient(ellipse at 50% 40%, #18120a, #050403);
+  overflow: hidden;
+}
+
+.dissolve-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.dissolve-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--cream);
+  letter-spacing: 0.06em;
+  transition: all 1s ease;
+}
+
+.dissolve-sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.dissolve-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem 2rem;
+  max-width: 500px;
+}
+
+.dissolve-word {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--amber);
+  cursor: pointer;
+  transition: all 0.8s ease;
+  display: inline-block;
+}
+
+.dissolve-word.dissolved {
+  opacity: 0;
+  transform: scale(0.4) translateY(-20px);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.dissolve-buttons {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dissolve-btn {
+  border: 1px solid rgba(200,146,74,0.3);
+  background: transparent;
+  color: var(--amber);
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+  transition: all 0.8s ease;
+}
+
+.dissolve-btn:hover:not(.dissolved) {
+  background: var(--amber-soft);
+}
+
+.dissolve-btn.dissolved {
+  opacity: 0;
+  transform: scale(0.3) translateY(15px);
+  filter: blur(12px);
+  pointer-events: none;
+  border-color: transparent;
+}
+
+.dissolve-reset {
+  border: none;
+  background: transparent;
+  color: rgba(200,146,74,0.3);
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.3s ease;
+}
+.dissolve-reset:hover { color: var(--amber); }
+
+/* ================================================================
+   FINAL SCREEN
+================================================================ */
+#final-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#brain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+}
+
+.final-message {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.5s ease 2s, transform 1.5s ease 2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.final-message.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-ornament {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--amber-dim);
+  animation: spin-slow 12s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.final-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: var(--cream);
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 60px rgba(200,146,74,0.25);
+}
+
+.final-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+.restart-btn {
+  margin-top: 1rem;
+  background: transparent;
+  border: 1px solid rgba(200,146,74,0.3);
+  color: var(--amber);
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.restart-btn:hover {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--cream);
+}
+
+/* ================================================================
+   RESPONSIVE ADJUSTMENTS
+================================================================ */
+@media (max-width: 600px) {
+  .corridor-door.left  { left: 30px; }
+  .corridor-door.right { right: 30px; }
+  .door-frame-outer {
+    --door-w: 68px !important;
+    --door-h: 120px !important;
+  }
+  .echo-input { width: 240px; }
+  .dissolve-words { max-width: 320px; }
+}
